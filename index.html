@@ -339,21 +339,25 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, createUserWithEmailAndPassword }
   from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc, query, where, limit, onSnapshot, writeBatch }
+import { initializeFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc, query, where, limit, onSnapshot, writeBatch }
   from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
 /* ================= FIREBASE (sem Analytics: dados de saúde, sem consentimento) ================= */
 const firebaseConfig = {
-  apiKey: "AIzaSyA_dIav9z30uw1oigo_5XoQL2TH2CiWdMA",   // pública por design; proteja com restrição de domínio + regras
-  authDomain: "omni-ef6b1.firebaseapp.com",
-  projectId: "omni-ef6b1",
-  storageBucket: "omni-ef6b1.firebasestorage.app",
-  messagingSenderId: "6821845887",
-  appId: "1:6821845887:web:ca11e04648a4dfb349184a"
+  apiKey: "AIzaSyDFbnNTYC_PlwA8Nc6nUn1EFApFiKJcENU",
+  authDomain: "omnilab-d5e9b.firebaseapp.com",
+  projectId: "omnilab-d5e9b",
+  storageBucket: "omnilab-d5e9b.firebasestorage.app",
+  messagingSenderId: "979819659302",
+  appId: "1:979819659302:web:ce82b0af3768e34310a6e7",
+  measurementId: "G-0RYS6SW4K7"
 };
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const db = getFirestore(app);
+const db = initializeFirestore(app, {
+  experimentalForceLongPolling: true,
+  useFetchStreams: false
+});
 const secAuth = getAuth(initializeApp(firebaseConfig, "sec"));
 
 /* ================= CONFIG ================= */
@@ -371,7 +375,7 @@ const CONFIG = {
       { titulo: "Resultado na palma da mão", texto: "O paciente acompanha o exame pelo celular, quando estiver concluído." }
     ]
   },
-  portalUrl: "https://mri001.github.io/SIRIUS/",
+  portalUrl: "https://tuinsck-vii.github.io/OmniLab/",
   sobreNos: {
     paragrafos: [
       "O SIRIUS nasceu em Codó, no Maranhão, de um pedido simples: organizar pacientes, exames e resultados de um laboratório da cidade.",
